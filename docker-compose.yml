@@ -1,0 +1,17 @@
+services:
+   weather-app:
+    build: .
+    ports:
+      - "3303:5000"
+    restart: always
+    labels:
+      - "traefik.http.routers.weatherapp.entrypoints=websecure"
+      - "traefik.http.routers.weatherapp.rule=Host(`REPLACE_WITH_YOUR_DOMAIN`)" # replace with your domain or subdomain
+      - "traefik.http.routers.weatherapp.tls=true"
+      - "traefik.http.routers.weatherapp.tls.certresolver=production"
+      - "traefik.http.services.weatherapp.loadbalancer.server.port=5000"
+    networks:
+      - traefik
+networks:
+  traefik:
+    external: true
